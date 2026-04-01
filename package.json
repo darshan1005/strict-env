@@ -1,5 +1,5 @@
 {
-  "name": "strict-env",
+  "name": "strict-env-validator",
   "version": "1.1.0",
   "description": "Strict environment variable validation with CLI, type safety, auto-sync, and Vite support.",
   "main": "dist/index.js",
@@ -16,6 +16,9 @@
       "import": "./dist/vite.js",
       "types": "./dist/vite.d.ts"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "build": "tsc",

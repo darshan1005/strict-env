@@ -13,3 +13,8 @@ tsconfig.json
 *.md
 !README.md
 LICENSE
+examples/
+*.example.ts
+VITE_SUPPORT.md
+VITE_CHANGELOG.md
+

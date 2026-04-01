@@ -131,6 +131,57 @@ bool({ default: false })  // default value
 
 ---
 
+## 🌐 Vite Support (React, Vue, Svelte)
+
+### `defineViteEnv(schema, importMetaEnv?)`
+
+Validates Vite environment variables at build-time. Variables must be prefixed with `VITE_PUBLIC_*` to be accessible in browser code.
+
+```typescript
+import { defineViteEnv, viteStr, viteNum, viteBool } from "strict-env/vite";
+
+const env = defineViteEnv({
+  VITE_PUBLIC_API_URL: viteStr(),
+  VITE_PUBLIC_PORT: viteNum({ default: 5173 }),
+  VITE_PUBLIC_DEBUG: viteBool({ optional: true }),
+});
+
+console.log(env.VITE_PUBLIC_API_URL); // string
+console.log(env.VITE_PUBLIC_PORT);    // number
+```
+
+### `viteStr(config?)`
+
+Vite string validator for client-side variables.
+
+```typescript
+viteStr()                           // required string
+viteStr({ optional: true })        // optional string
+viteStr({ default: "localhost" })  // default value
+```
+
+### `viteNum(config?)`
+
+Vite number validator. Converts string to number at build-time.
+
+```typescript
+viteNum()                    // required number
+viteNum({ optional: true })  // optional number
+viteNum({ default: 5173 })   // default value
+```
+
+### `viteBool(config?)`
+
+Vite boolean validator. Accepts `"true"`, `"1"`, `"yes"`.
+
+```typescript
+viteBool()                    // required boolean
+viteBool({ optional: true })  // optional boolean
+viteBool({ default: false })  // default value
+```
+
+---
+
 ## 🛠 CLI Commands
 
 ### Check environment
@@ -340,11 +391,72 @@ async function bootstrap() {
 }
 ```
 
+### React + Vite
+
+```typescript
+// src/env.ts
+import { defineViteEnv, viteStr } from "strict-env/vite";
+
+export const env = defineViteEnv({
+  VITE_PUBLIC_API_URL: viteStr(),
+  VITE_PUBLIC_APP_NAME: viteStr(),
+});
+
+// src/App.tsx
+import { env } from "./env";
+
+function App() {
+  return (
+    <div>
+      <h1>{env.VITE_PUBLIC_APP_NAME}</h1>
+      <p>API: {env.VITE_PUBLIC_API_URL}</p>
+    </div>
+  );
+}
+```
+
+### Vue + Vite
+
+```typescript
+// src/env.ts
+import { defineViteEnv, viteStr, viteNum } from "strict-env/vite";
+
+export const env = defineViteEnv({
+  VITE_PUBLIC_API_URL: viteStr(),
+  VITE_PUBLIC_PORT: viteNum({ default: 5173 }),
+});
+
+// src/App.vue
+<template>
+  <div>
+    <h1>{{ appName }}</h1>
+    <p>API: {{ apiUrl }}</p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { env } from "./env";
+
+const appName = "My Vue App";
+const apiUrl = env.VITE_PUBLIC_API_URL;
+</script>
+```
+
 ---
 
 ## 🔄 Version History
 
-### v1.0.0 (Current)
+### v1.1.0 (Current)
+
+- ✅ Core validation library (Node.js)
+- ✅ **NEW: Vite support** for React, Vue, Svelte
+- ✅ TypeScript support
+- ✅ CLI tooling (check, generate, sync)
+- ✅ Type validators (str, num, bool)
+- ✅ Default values & optional variables
+- ✅ Clear error messages
+
+### v1.0.0
 
 - ✅ Core validation library
 - ✅ TypeScript support

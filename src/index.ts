@@ -250,4 +250,10 @@ export function validateEnvFile(schema: EnvSchema): {
   };
 }
 
+// ============================================================================
+// Vite Support (Re-export from vite module)
+// ============================================================================
+// For Vite projects, use:
+// import { defineViteEnv, viteStr, viteNum, viteBool } from "strict-env/vite"
+
 export default defineEnv;

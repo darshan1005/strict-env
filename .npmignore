@@ -1,0 +1,15 @@
+src/
+dist/*.map
+*.test.ts
+*.spec.ts
+.git
+.gitignore
+.env
+.env.example
+node_modules/
+*.log
+.DS_Store
+tsconfig.json
+*.md
+!README.md
+LICENSE
